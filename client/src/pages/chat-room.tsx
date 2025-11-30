@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Drawer, DrawerContent, DrawerHeader, DrawerTitle, DrawerTrigger, DrawerDescription } from "@/components/ui/drawer";
 import { ArrowLeft, MoreVertical, Send, Paperclip, Lock, Check, CheckCheck, Image as ImageIcon, Camera, File, MapPin, X, FileText } from "lucide-react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 const mockMessages = [
@@ -22,6 +22,7 @@ export default function ChatRoom() {
   const [messages, setMessages] = useState(mockMessages);
   const [newMessage, setNewMessage] = useState("");
   const [isAttachmentOpen, setIsAttachmentOpen] = useState(false);
+  const [isTyping, setIsTyping] = useState(true); // Simulated typing state
   const scrollRef = useRef<HTMLDivElement>(null);
 
   // Auto-scroll to bottom
@@ -29,7 +30,13 @@ export default function ChatRoom() {
     if (scrollRef.current) {
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
     }
-  }, [messages]);
+  }, [messages, isTyping]);
+
+  // Simulate typing stopping after 3 seconds
+  useEffect(() => {
+    const timer = setTimeout(() => setIsTyping(false), 4000);
+    return () => clearTimeout(timer);
+  }, []);
 
   const handleSend = () => {
     if (!newMessage.trim()) return;
@@ -97,7 +104,7 @@ export default function ChatRoom() {
         style={{ backgroundImage: 'radial-gradient(circle at center, rgba(255,255,255,0.03) 1px, transparent 1px)', backgroundSize: '24px 24px' }}
       >
         <div className="flex justify-center my-4">
-          <div className="bg-card/50 border border-white/5 px-3 py-1 rounded-full flex items-center gap-2 text-[10px] text-muted-foreground">
+          <div className="bg-card/50 border border-white/5 px-3 py-1 rounded-full flex items-center gap-2 text-[10px] text-muted-foreground shadow-sm backdrop-blur-sm">
             <Lock className="w-3 h-3" />
             Messages are end-to-end encrypted
           </div>
@@ -115,10 +122,10 @@ export default function ChatRoom() {
           >
             <div
               className={cn(
-                "max-w-[80%] p-3 rounded-2xl text-sm relative shadow-sm",
+                "max-w-[80%] p-3 rounded-2xl text-sm relative shadow-sm transition-all",
                 msg.sender === "me" 
-                  ? "bg-primary text-primary-foreground rounded-tr-sm" 
-                  : "bg-card border border-white/5 text-foreground rounded-tl-sm"
+                  ? "bg-gradient-to-br from-primary to-primary/90 text-primary-foreground rounded-tr-sm" 
+                  : "bg-card border border-white/5 text-foreground rounded-tl-sm hover:bg-white/5"
               )}
             >
               {msg.type === 'file' && (
@@ -160,6 +167,36 @@ export default function ChatRoom() {
             </div>
           </motion.div>
         ))}
+
+        {/* Typing Indicator */}
+        <AnimatePresence>
+          {isTyping && (
+            <motion.div
+              initial={{ opacity: 0, y: 10, scale: 0.9 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.9 }}
+              className="flex justify-start"
+            >
+              <div className="bg-card border border-white/5 p-3 rounded-2xl rounded-tl-sm flex gap-1.5 items-center shadow-sm">
+                <motion.div 
+                  className="w-2 h-2 bg-primary/50 rounded-full"
+                  animate={{ y: [0, -5, 0] }}
+                  transition={{ duration: 0.6, repeat: Infinity, delay: 0 }}
+                />
+                <motion.div 
+                  className="w-2 h-2 bg-primary/50 rounded-full"
+                  animate={{ y: [0, -5, 0] }}
+                  transition={{ duration: 0.6, repeat: Infinity, delay: 0.1 }}
+                />
+                <motion.div 
+                  className="w-2 h-2 bg-primary/50 rounded-full"
+                  animate={{ y: [0, -5, 0] }}
+                  transition={{ duration: 0.6, repeat: Infinity, delay: 0.2 }}
+                />
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
 
       {/* Input Area */}

@@ -1,7 +1,7 @@
 import { Link, useLocation } from "wouter";
 import { MessageSquare, Users, Settings } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { useRef, useState, useEffect } from "react";
+import { useRef } from "react";
 
 interface MobileLayoutProps {
   children: React.ReactNode;
@@ -50,8 +50,14 @@ export function MobileLayout({ children, showNav = true, className }: MobileLayo
 
   return (
     <div className="min-h-screen w-full bg-black flex justify-center">
+      {/* Cinematic Background Layer */}
+      <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-[-20%] left-[-20%] w-[70%] h-[70%] bg-primary/5 rounded-full blur-[100px] animate-float" />
+        <div className="absolute bottom-[-20%] right-[-20%] w-[70%] h-[70%] bg-blue-500/5 rounded-full blur-[100px] animate-float" style={{ animationDelay: "-3s" }} />
+      </div>
+
       <div 
-        className="w-full max-w-md bg-background h-screen flex flex-col relative overflow-hidden shadow-2xl border-x border-white/5"
+        className="w-full max-w-md bg-background/80 backdrop-blur-[2px] h-screen flex flex-col relative overflow-hidden shadow-2xl border-x border-white/5 z-10"
         onTouchStart={onTouchStart}
         onTouchMove={onTouchMove}
         onTouchEnd={onTouchEnd}
@@ -63,29 +69,32 @@ export function MobileLayout({ children, showNav = true, className }: MobileLayo
 
         {/* Bottom Navigation */}
         {showNav && (
-          <nav className="bg-background/80 backdrop-blur-lg border-t border-white/5 px-6 py-3 safe-area-bottom z-50">
+          <nav className="bg-background/80 backdrop-blur-xl border-t border-white/5 px-6 py-3 safe-area-bottom z-50">
             <ul className="flex justify-between items-center">
               <li>
                 <Link href="/chats">
-                  <a className={cn("flex flex-col items-center gap-1 transition-colors", location === "/chats" ? "text-primary" : "text-muted-foreground hover:text-foreground")}>
-                    <MessageSquare className="w-6 h-6" strokeWidth={location === "/chats" ? 2.5 : 2} />
-                    <span className="text-[10px] font-medium tracking-wide">Chats</span>
+                  <a className={cn("flex flex-col items-center gap-1 transition-colors relative", location === "/chats" ? "text-primary" : "text-muted-foreground hover:text-foreground")}>
+                    <div className={cn("absolute -top-10 w-12 h-12 bg-primary/20 blur-xl rounded-full transition-opacity duration-500", location === "/chats" ? "opacity-100" : "opacity-0")} />
+                    <MessageSquare className="w-6 h-6 relative z-10" strokeWidth={location === "/chats" ? 2.5 : 2} />
+                    <span className="text-[10px] font-medium tracking-wide relative z-10">Chats</span>
                   </a>
                 </Link>
               </li>
               <li>
                 <Link href="/contacts">
-                  <a className={cn("flex flex-col items-center gap-1 transition-colors", location === "/contacts" ? "text-primary" : "text-muted-foreground hover:text-foreground")}>
-                    <Users className="w-6 h-6" strokeWidth={location === "/contacts" ? 2.5 : 2} />
-                    <span className="text-[10px] font-medium tracking-wide">Contacts</span>
+                  <a className={cn("flex flex-col items-center gap-1 transition-colors relative", location === "/contacts" ? "text-primary" : "text-muted-foreground hover:text-foreground")}>
+                    <div className={cn("absolute -top-10 w-12 h-12 bg-primary/20 blur-xl rounded-full transition-opacity duration-500", location === "/contacts" ? "opacity-100" : "opacity-0")} />
+                    <Users className="w-6 h-6 relative z-10" strokeWidth={location === "/contacts" ? 2.5 : 2} />
+                    <span className="text-[10px] font-medium tracking-wide relative z-10">Contacts</span>
                   </a>
                 </Link>
               </li>
               <li>
                 <Link href="/settings">
-                  <a className={cn("flex flex-col items-center gap-1 transition-colors", location === "/settings" ? "text-primary" : "text-muted-foreground hover:text-foreground")}>
-                    <Settings className="w-6 h-6" strokeWidth={location === "/settings" ? 2.5 : 2} />
-                    <span className="text-[10px] font-medium tracking-wide">Settings</span>
+                  <a className={cn("flex flex-col items-center gap-1 transition-colors relative", location === "/settings" ? "text-primary" : "text-muted-foreground hover:text-foreground")}>
+                    <div className={cn("absolute -top-10 w-12 h-12 bg-primary/20 blur-xl rounded-full transition-opacity duration-500", location === "/settings" ? "opacity-100" : "opacity-0")} />
+                    <Settings className="w-6 h-6 relative z-10" strokeWidth={location === "/settings" ? 2.5 : 2} />
+                    <span className="text-[10px] font-medium tracking-wide relative z-10">Settings</span>
                   </a>
                 </Link>
               </li>
