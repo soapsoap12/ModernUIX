@@ -16,7 +16,7 @@ export default function Welcome() {
           className="relative"
         >
           <div className="absolute inset-0 bg-primary/20 blur-3xl rounded-full animate-pulse" />
-          <img src={logo} alt="Silent Logo" className="w-32 h-32 relative z-10 drop-shadow-[0_0_15px_rgba(var(--primary),0.5)]" />
+          <img src={logo} alt="Silent Logo" className="w-32 h-32 relative z-10" />
         </motion.div>
 
         <motion.div 

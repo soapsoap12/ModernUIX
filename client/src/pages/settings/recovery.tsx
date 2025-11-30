@@ -22,7 +22,7 @@ export default function RecoverySettings() {
 
   return (
     <MobileLayout showNav={false}>
-      <div className="p-4 sticky top-0 bg-background/80 backdrop-blur-lg z-10 flex items-center justify-between border-b border-white/5">
+      <div className="p-4 sticky top-0 bg-black z-10 flex items-center justify-between border-b border-white/5">
         <Link href="/settings">
           <Button variant="ghost" size="icon" className="-ml-2">
             <ArrowLeft className="w-5 h-5" />
@@ -60,8 +60,8 @@ export default function RecoverySettings() {
                 ) : (
                     <motion.div 
                         key="revealed"
-                        initial={{ opacity: 0, filter: "blur(10px)" }}
-                        animate={{ opacity: 1, filter: "blur(0px)" }}
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
                         className="grid grid-cols-3 gap-3 w-full"
                     >
