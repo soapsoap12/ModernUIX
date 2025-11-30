@@ -19,7 +19,7 @@ export default function ProfileSettings() {
 
   return (
     <MobileLayout showNav={false}>
-      <div className="p-4 sticky top-0 bg-black z-10 flex items-center justify-between border-b border-white/5">
+      <div className="p-4 sticky top-0 bg-background/80 backdrop-blur-lg z-10 flex items-center justify-between border-b border-white/5">
         <Link href="/settings">
           <Button variant="ghost" size="icon" className="-ml-2">
             <ArrowLeft className="w-5 h-5" />

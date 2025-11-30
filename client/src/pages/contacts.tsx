@@ -17,7 +17,7 @@ const mockContacts = [
 export default function Contacts() {
   return (
     <MobileLayout>
-      <div className="p-4 sticky top-0 bg-black z-10 space-y-4 border-b border-white/5">
+      <div className="p-4 sticky top-0 bg-background/80 backdrop-blur-lg z-10 space-y-4 border-b border-white/5">
         <div className="flex items-center justify-between">
           <h1 className="text-2xl font-heading font-bold text-foreground">Contacts</h1>
           <Button variant="ghost" size="icon" className="text-primary hover:bg-primary/10">
