@@ -114,34 +114,6 @@ h1, h2, h3, h4, h5, h6 {
   @apply bg-muted-foreground/50;
 }
 
-/* Animations */
-@keyframes float {
-  0% { transform: translateY(0px); }
-  50% { transform: translateY(-10px); }
-  100% { transform: translateY(0px); }
-}
-.animate-float {
-  animation: float 6s ease-in-out infinite;
-}
-
-/* Galaxy Animations */
-@keyframes twinkle {
-  0%, 100% { opacity: 0.4; transform: scale(0.8); }
-  50% { opacity: 1; transform: scale(1.2); }
-}
-
-@keyframes galaxy-spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-.animate-twinkle {
-  animation: twinkle 4s ease-in-out infinite;
-}
-
-.animate-galaxy-spin {
-  animation: galaxy-spin 120s linear infinite;
-}
 
 .safe-area-bottom {
   padding-bottom: env(safe-area-inset-bottom);
