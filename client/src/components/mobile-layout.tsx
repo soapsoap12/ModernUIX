@@ -1,6 +1,7 @@
 import { Link, useLocation } from "wouter";
-import { MessageSquare, Users, Settings, Shield } from "lucide-react";
+import { MessageSquare, Users, Settings } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useRef, useState, useEffect } from "react";
 
 interface MobileLayoutProps {
   children: React.ReactNode;
@@ -9,11 +10,52 @@ interface MobileLayoutProps {
 }
 
 export function MobileLayout({ children, showNav = true, className }: MobileLayoutProps) {
-  const [location] = useLocation();
+  const [location, setLocation] = useLocation();
+  
+  // Swipe logic
+  const touchStart = useRef<number | null>(null);
+  const touchEnd = useRef<number | null>(null);
+  const minSwipeDistance = 50;
+
+  const onTouchStart = (e: React.TouchEvent) => {
+    touchEnd.current = null; 
+    touchStart.current = e.targetTouches[0].clientX;
+  };
+
+  const onTouchMove = (e: React.TouchEvent) => {
+    touchEnd.current = e.targetTouches[0].clientX;
+  };
+
+  const onTouchEnd = () => {
+    if (!touchStart.current || !touchEnd.current) return;
+    
+    const distance = touchStart.current - touchEnd.current;
+    const isLeftSwipe = distance > minSwipeDistance;
+    const isRightSwipe = distance < -minSwipeDistance;
+    
+    if (showNav) {
+      const tabs = ['/chats', '/contacts', '/settings'];
+      const currentIndex = tabs.indexOf(location);
+      
+      if (currentIndex !== -1) {
+        if (isLeftSwipe && currentIndex < tabs.length - 1) {
+          setLocation(tabs[currentIndex + 1]);
+        }
+        if (isRightSwipe && currentIndex > 0) {
+          setLocation(tabs[currentIndex - 1]);
+        }
+      }
+    }
+  };
 
   return (
     <div className="min-h-screen w-full bg-black flex justify-center">
-      <div className="w-full max-w-md bg-background h-screen flex flex-col relative overflow-hidden shadow-2xl border-x border-white/5">
+      <div 
+        className="w-full max-w-md bg-background h-screen flex flex-col relative overflow-hidden shadow-2xl border-x border-white/5"
+        onTouchStart={onTouchStart}
+        onTouchMove={onTouchMove}
+        onTouchEnd={onTouchEnd}
+      >
         {/* Main Content Area */}
         <main className={cn("flex-1 overflow-y-auto scrollbar-hide", className)}>
           {children}

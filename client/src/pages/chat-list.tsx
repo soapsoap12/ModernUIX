@@ -5,7 +5,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogDescription } from "@/components/ui/dialog";
-import { Search, Plus, Lock, QrCode, UserPlus, MessageSquarePlus, X } from "lucide-react";
+import { Search, Plus, Lock, QrCode, UserPlus, MessageSquarePlus, X, ChevronRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const mockChats = [
@@ -14,6 +14,12 @@ const mockChats = [
   { id: 3, name: "Unknown ID 8f3a...", lastMessage: "Identity verified.", time: "3h", unread: 0, online: true },
   { id: 4, name: "Project Alpha", lastMessage: "Sarah: The code is deployed.", time: "1d", unread: 5, isGroup: true },
   { id: 5, name: "Charlie", lastMessage: "Ok, sounds good.", time: "2d", unread: 0, online: false },
+];
+
+const mockContacts = [
+  { id: 1, name: "Alice (Work)", accountId: "05f8...3k92", online: true },
+  { id: 2, name: "Bob", accountId: "05ab...9921", online: false },
+  { id: 3, name: "Charlie", accountId: "05cc...1122", online: false },
 ];
 
 export default function ChatList() {
@@ -31,8 +37,8 @@ export default function ChatList() {
                 <Plus className="w-5 h-5" />
               </button>
             </DialogTrigger>
-            <DialogContent className="bg-card border-white/10 text-foreground w-[90%] rounded-2xl max-w-md p-0 overflow-hidden gap-0">
-              <div className="p-6 pb-4 border-b border-white/5 flex justify-between items-center bg-secondary/20">
+            <DialogContent className="bg-card border-white/10 text-foreground w-[90%] rounded-2xl max-w-md p-0 overflow-hidden gap-0 max-h-[80vh] flex flex-col">
+              <div className="p-6 pb-4 border-b border-white/5 flex justify-between items-center bg-secondary/20 shrink-0">
                 <DialogTitle className="font-heading text-xl">New Chat</DialogTitle>
                 <DialogDescription className="sr-only">Start a new encrypted conversation</DialogDescription>
                 <button onClick={() => setIsNewChatOpen(false)} className="text-muted-foreground hover:text-foreground">
@@ -40,40 +46,64 @@ export default function ChatList() {
                 </button>
               </div>
               
-              <div className="p-6 space-y-6">
-                <div className="space-y-2">
-                  <label className="text-xs uppercase tracking-widest text-muted-foreground font-semibold">Recipient ID</label>
-                  <div className="flex gap-2">
-                    <Input 
-                      placeholder="Paste Account ID..." 
-                      className="bg-background border-white/10 focus-visible:ring-primary/50 font-mono text-sm"
-                    />
-                    <Button size="icon" variant="outline" className="border-white/10 hover:bg-white/5 shrink-0">
-                      <QrCode className="w-4 h-4" />
-                    </Button>
+              <div className="overflow-y-auto">
+                <div className="p-6 pb-2 space-y-6">
+                  <div className="space-y-2">
+                    <label className="text-xs uppercase tracking-widest text-muted-foreground font-semibold">Recipient ID</label>
+                    <div className="flex gap-2">
+                      <Input 
+                        placeholder="Paste Account ID..." 
+                        className="bg-background border-white/10 focus-visible:ring-primary/50 font-mono text-sm"
+                      />
+                      <Button size="icon" variant="outline" className="border-white/10 hover:bg-white/5 shrink-0">
+                        <QrCode className="w-4 h-4" />
+                      </Button>
+                    </div>
                   </div>
-                  <p className="text-[10px] text-muted-foreground">
-                    Enter the 66-character Session ID of the person you want to message.
-                  </p>
-                </div>
 
-                <div className="grid grid-cols-2 gap-3">
-                  <button className="flex flex-col items-center gap-3 p-4 rounded-xl bg-white/5 hover:bg-white/10 transition-colors border border-white/5">
-                    <div className="w-10 h-10 rounded-full bg-primary/20 text-primary flex items-center justify-center">
-                      <UserPlus className="w-5 h-5" />
-                    </div>
-                    <span className="text-xs font-medium">Add Contact</span>
-                  </button>
-                  <button className="flex flex-col items-center gap-3 p-4 rounded-xl bg-white/5 hover:bg-white/10 transition-colors border border-white/5">
-                    <div className="w-10 h-10 rounded-full bg-blue-500/20 text-blue-400 flex items-center justify-center">
-                      <MessageSquarePlus className="w-5 h-5" />
-                    </div>
-                    <span className="text-xs font-medium">New Group</span>
-                  </button>
+                  <div className="grid grid-cols-2 gap-3">
+                    <button className="flex flex-col items-center gap-3 p-4 rounded-xl bg-white/5 hover:bg-white/10 transition-colors border border-white/5">
+                      <div className="w-10 h-10 rounded-full bg-primary/20 text-primary flex items-center justify-center">
+                        <UserPlus className="w-5 h-5" />
+                      </div>
+                      <span className="text-xs font-medium">Add Contact</span>
+                    </button>
+                    <button className="flex flex-col items-center gap-3 p-4 rounded-xl bg-white/5 hover:bg-white/10 transition-colors border border-white/5">
+                      <div className="w-10 h-10 rounded-full bg-blue-500/20 text-blue-400 flex items-center justify-center">
+                        <MessageSquarePlus className="w-5 h-5" />
+                      </div>
+                      <span className="text-xs font-medium">New Group</span>
+                    </button>
+                  </div>
+                </div>
+                
+                <div className="px-6 pb-2">
+                    <label className="text-xs uppercase tracking-widest text-muted-foreground font-semibold">Saved Contacts</label>
+                </div>
+                
+                <div className="pb-6">
+                  {mockContacts.map((contact) => (
+                    <Link key={contact.id} href={`/chat/${contact.id}`}>
+                      <div 
+                        onClick={() => setIsNewChatOpen(false)}
+                        className="flex items-center gap-4 px-6 py-3 hover:bg-white/5 cursor-pointer transition-colors"
+                      >
+                        <Avatar className="w-10 h-10 border border-white/10">
+                          <AvatarImage src={`https://api.dicebear.com/7.x/initials/svg?seed=${contact.name}&backgroundColor=1a1a1a&textColor=10b981`} />
+                          <AvatarFallback>{contact.name.substring(0, 2)}</AvatarFallback>
+                        </Avatar>
+                        <div className="flex-1 min-w-0">
+                          <h4 className="font-medium text-sm text-foreground truncate">{contact.name}</h4>
+                          <p className="text-xs font-mono text-muted-foreground truncate">{contact.accountId}</p>
+                        </div>
+                        <ChevronRight className="w-4 h-4 text-muted-foreground" />
+                      </div>
+                    </Link>
+                  ))}
                 </div>
               </div>
               
-              <div className="p-4 bg-secondary/20 flex justify-end">
+              <div className="p-4 bg-secondary/20 flex justify-end shrink-0 border-t border-white/5">
                 <Button className="bg-primary text-primary-foreground hover:bg-primary/90">
                   Start Chatting
                 </Button>

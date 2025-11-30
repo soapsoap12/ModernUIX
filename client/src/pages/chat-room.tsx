@@ -4,7 +4,7 @@ import { MobileLayout } from "@/components/mobile-layout";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Drawer, DrawerContent, DrawerHeader, DrawerTitle, DrawerTrigger, DrawerDescription } from "@/components/ui/drawer";
-import { ArrowLeft, Phone, MoreVertical, Send, Paperclip, Lock, Check, CheckCheck, Image as ImageIcon, Camera, File, MapPin, X, FileText } from "lucide-react";
+import { ArrowLeft, MoreVertical, Send, Paperclip, Lock, Check, CheckCheck, Image as ImageIcon, Camera, File, MapPin, X, FileText } from "lucide-react";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
@@ -84,9 +84,6 @@ export default function ChatRoom() {
         </div>
 
         <div className="flex items-center gap-1">
-          <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-foreground">
-            <Phone className="w-5 h-5" />
-          </Button>
           <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-foreground">
             <MoreVertical className="w-5 h-5" />
           </Button>
@@ -174,33 +171,33 @@ export default function ChatRoom() {
                 <Paperclip className="w-5 h-5" />
               </Button>
             </DrawerTrigger>
-            <DrawerContent className="bg-card border-t border-white/10">
+            <DrawerContent className="bg-background/40 backdrop-blur-xl border-t border-white/10">
               <div className="mx-auto w-full max-w-sm">
                 <DrawerHeader className="border-b border-white/5 pb-4">
-                  <DrawerTitle className="font-heading text-center">Share Content</DrawerTitle>
+                  <DrawerTitle className="font-heading text-center text-foreground">Share Content</DrawerTitle>
                   <DrawerDescription className="sr-only">Select attachment type</DrawerDescription>
                 </DrawerHeader>
-                <div className="p-4 grid grid-cols-4 gap-4">
+                <div className="p-6 grid grid-cols-4 gap-6">
                   {[
-                    { icon: Camera, label: "Camera", color: "bg-blue-500", onClick: () => handleAttachment('image') },
-                    { icon: ImageIcon, label: "Gallery", color: "bg-purple-500", onClick: () => handleAttachment('image') },
-                    { icon: File, label: "File", color: "bg-orange-500", onClick: () => handleAttachment('file') },
-                    { icon: MapPin, label: "Location", color: "bg-green-500", onClick: () => handleAttachment('location') },
+                    { icon: Camera, label: "Camera", color: "from-blue-500 to-blue-600", onClick: () => handleAttachment('image') },
+                    { icon: ImageIcon, label: "Gallery", color: "from-purple-500 to-purple-600", onClick: () => handleAttachment('image') },
+                    { icon: File, label: "File", color: "from-orange-500 to-orange-600", onClick: () => handleAttachment('file') },
+                    { icon: MapPin, label: "Location", color: "from-green-500 to-green-600", onClick: () => handleAttachment('location') },
                   ].map((item, i) => (
                     <button 
                       key={i} 
                       onClick={item.onClick}
-                      className="flex flex-col items-center gap-2 group"
+                      className="flex flex-col items-center gap-3 group"
                     >
-                      <div className={cn("w-14 h-14 rounded-2xl flex items-center justify-center text-white shadow-lg transition-transform active:scale-95", item.color)}>
-                        <item.icon className="w-6 h-6" />
+                      <div className={cn("w-14 h-14 rounded-[1.25rem] flex items-center justify-center text-white shadow-lg transition-all active:scale-95 bg-gradient-to-br", item.color)}>
+                        <item.icon className="w-7 h-7 drop-shadow-md" />
                       </div>
-                      <span className="text-xs font-medium text-muted-foreground group-hover:text-foreground">{item.label}</span>
+                      <span className="text-xs font-medium text-muted-foreground group-hover:text-foreground transition-colors">{item.label}</span>
                     </button>
                   ))}
                 </div>
                 <div className="p-4 pt-0">
-                  <Button variant="outline" onClick={() => setIsAttachmentOpen(false)} className="w-full rounded-xl border-white/10 h-12">
+                  <Button variant="ghost" onClick={() => setIsAttachmentOpen(false)} className="w-full rounded-xl h-12 text-muted-foreground hover:text-foreground hover:bg-white/5">
                     Cancel
                   </Button>
                 </div>
