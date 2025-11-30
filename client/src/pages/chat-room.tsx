@@ -3,22 +3,25 @@ import { Link, useRoute } from "wouter";
 import { MobileLayout } from "@/components/mobile-layout";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { ArrowLeft, Phone, MoreVertical, Send, Paperclip, Lock, Check, CheckCheck } from "lucide-react";
+import { Drawer, DrawerContent, DrawerHeader, DrawerTitle, DrawerTrigger, DrawerDescription } from "@/components/ui/drawer";
+import { ArrowLeft, Phone, MoreVertical, Send, Paperclip, Lock, Check, CheckCheck, Image as ImageIcon, Camera, File, MapPin, X, FileText } from "lucide-react";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 const mockMessages = [
-  { id: 1, text: "Hey, is this connection secure?", sender: "me", time: "10:30 AM", status: "read" },
-  { id: 2, text: "Yes, fully end-to-end encrypted. No metadata stored.", sender: "them", time: "10:31 AM", status: "read" },
-  { id: 3, text: "Perfect. I'm sending the files now.", sender: "me", time: "10:32 AM", status: "read" },
-  { id: 4, text: "Got it. Decrypting...", sender: "them", time: "10:32 AM", status: "read" },
-  { id: 5, text: "Looks good. Thanks!", sender: "them", time: "10:33 AM", status: "read" },
+  { id: 1, text: "Hey, is this connection secure?", sender: "me", time: "10:30 AM", status: "read", type: "text" },
+  { id: 2, text: "Yes, fully end-to-end encrypted. No metadata stored.", sender: "them", time: "10:31 AM", status: "read", type: "text" },
+  { id: 3, text: "Perfect. I'm sending the files now.", sender: "me", time: "10:32 AM", status: "read", type: "text" },
+  { id: 4, text: "project_specs_v2.pdf", sender: "me", time: "10:32 AM", status: "read", type: "file", size: "2.4 MB" },
+  { id: 5, text: "Got it. Decrypting...", sender: "them", time: "10:32 AM", status: "read", type: "text" },
+  { id: 6, text: "Looks good. Thanks!", sender: "them", time: "10:33 AM", status: "read", type: "text" },
 ];
 
 export default function ChatRoom() {
   const [, params] = useRoute("/chat/:id");
   const [messages, setMessages] = useState(mockMessages);
   const [newMessage, setNewMessage] = useState("");
+  const [isAttachmentOpen, setIsAttachmentOpen] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
 
   // Auto-scroll to bottom
@@ -35,9 +38,26 @@ export default function ChatRoom() {
       text: newMessage,
       sender: "me",
       time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-      status: "sent"
+      status: "sent",
+      type: "text"
     }]);
     setNewMessage("");
+  };
+
+  const handleAttachment = (type: string) => {
+    setIsAttachmentOpen(false);
+    // Mock sending an attachment
+    setTimeout(() => {
+      setMessages(prev => [...prev, {
+        id: Date.now(),
+        text: type === 'image' ? 'Photo' : 'Document',
+        sender: "me",
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        status: "sent",
+        type: type,
+        size: "1.2 MB"
+      }]);
+    }, 500);
   };
 
   return (
@@ -104,7 +124,31 @@ export default function ChatRoom() {
                   : "bg-card border border-white/5 text-foreground rounded-tl-sm"
               )}
             >
-              <p className="leading-relaxed">{msg.text}</p>
+              {msg.type === 'file' && (
+                <div className="flex items-center gap-3 mb-1 bg-black/20 p-2 rounded-lg">
+                  <div className="w-10 h-10 bg-background/40 rounded flex items-center justify-center">
+                    <FileText className="w-5 h-5 opacity-80" />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <p className="font-medium text-xs truncate">{msg.text}</p>
+                    <p className="text-[10px] opacity-70">{msg.size} • PDF</p>
+                  </div>
+                </div>
+              )}
+
+              {msg.type === 'image' && (
+                 <div className="mb-1 rounded-lg overflow-hidden bg-black/20 relative">
+                   <div className="aspect-video bg-muted animate-pulse flex items-center justify-center">
+                      <ImageIcon className="w-8 h-8 opacity-20" />
+                   </div>
+                   <div className="absolute inset-0 flex items-center justify-center bg-black/40 backdrop-blur-[2px]">
+                      <Lock className="w-4 h-4 opacity-80" />
+                   </div>
+                 </div>
+              )}
+
+              {msg.type === 'text' && <p className="leading-relaxed">{msg.text}</p>}
+              
               <div className={cn(
                 "flex items-center justify-end gap-1 mt-1 text-[10px]",
                 msg.sender === "me" ? "text-primary-foreground/70" : "text-muted-foreground"
@@ -124,9 +168,45 @@ export default function ChatRoom() {
       {/* Input Area */}
       <div className="p-3 bg-background border-t border-white/5 safe-area-bottom">
         <div className="flex items-end gap-2">
-          <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-primary h-10 w-10 shrink-0 rounded-full">
-            <Paperclip className="w-5 h-5" />
-          </Button>
+          <Drawer open={isAttachmentOpen} onOpenChange={setIsAttachmentOpen}>
+            <DrawerTrigger asChild>
+              <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-primary h-10 w-10 shrink-0 rounded-full">
+                <Paperclip className="w-5 h-5" />
+              </Button>
+            </DrawerTrigger>
+            <DrawerContent className="bg-card border-t border-white/10">
+              <div className="mx-auto w-full max-w-sm">
+                <DrawerHeader className="border-b border-white/5 pb-4">
+                  <DrawerTitle className="font-heading text-center">Share Content</DrawerTitle>
+                  <DrawerDescription className="sr-only">Select attachment type</DrawerDescription>
+                </DrawerHeader>
+                <div className="p-4 grid grid-cols-4 gap-4">
+                  {[
+                    { icon: Camera, label: "Camera", color: "bg-blue-500", onClick: () => handleAttachment('image') },
+                    { icon: ImageIcon, label: "Gallery", color: "bg-purple-500", onClick: () => handleAttachment('image') },
+                    { icon: File, label: "File", color: "bg-orange-500", onClick: () => handleAttachment('file') },
+                    { icon: MapPin, label: "Location", color: "bg-green-500", onClick: () => handleAttachment('location') },
+                  ].map((item, i) => (
+                    <button 
+                      key={i} 
+                      onClick={item.onClick}
+                      className="flex flex-col items-center gap-2 group"
+                    >
+                      <div className={cn("w-14 h-14 rounded-2xl flex items-center justify-center text-white shadow-lg transition-transform active:scale-95", item.color)}>
+                        <item.icon className="w-6 h-6" />
+                      </div>
+                      <span className="text-xs font-medium text-muted-foreground group-hover:text-foreground">{item.label}</span>
+                    </button>
+                  ))}
+                </div>
+                <div className="p-4 pt-0">
+                  <Button variant="outline" onClick={() => setIsAttachmentOpen(false)} className="w-full rounded-xl border-white/10 h-12">
+                    Cancel
+                  </Button>
+                </div>
+              </div>
+            </DrawerContent>
+          </Drawer>
           
           <div className="flex-1 bg-card border border-white/10 rounded-2xl flex items-center min-h-[2.5rem] px-3 py-1 focus-within:border-primary/50 transition-colors">
             <textarea

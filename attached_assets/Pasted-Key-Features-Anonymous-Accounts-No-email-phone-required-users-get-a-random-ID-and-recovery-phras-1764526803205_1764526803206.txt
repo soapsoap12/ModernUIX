@@ -1,0 +1,122 @@
+Key Features
+Anonymous Accounts: No email/phone required – users get a random ID and recovery phrase upon signup
+getsession.org
+. This mimics Session’s approach where “you don’t need a mobile number or an email to make an account”
+getsession.org
+. The recovery phrase (mnemonic seed) lets users restore their identity on new devices
+getsession.org
+.
+End-to-End Encryption: Every message and attachment is encrypted on the sender’s device and only decrypted by the recipient. The server stores only ciphertext
+getsession.org
+cometchat.com
+. We will use the Libsodium library (sodium) for encryption and key management, as Session does
+getsession.org
+getsession.org
+. Even images are encrypted so only intended contacts can view them
+getsession.org
+.
+Real-Time Chat: Instant messaging is delivered via Pusher Channels (hosted WebSockets). Pusher handles bidirectional, low-latency message delivery to all online clients
+pusher.com
+. When a user sends a message, the PHP backend triggers a Pusher event which is broadcast to the recipient’s browser or mobile app, providing immediate updates. (Offline messages are queued in the database, encrypted at rest.)
+Encrypted Storage: All sensitive data in MySQL is encrypted. Message text and file references will be stored as encrypted blobs or ciphertext, so the database never contains plaintext. This meets the principle that only sender/receiver can read content
+getsession.org
+rst.software
+. We will still use a SQL database (MySQL via cPanel) for persistence; encrypted messages and metadata are simply stored securely in tables (user profiles, chats, encrypted_messages, files).
+Photo/File Sharing: Users can send photos and files. The app encrypts each file on the client before upload. Encrypted files are stored on the server (either as BLOBs or protected files) and can only be decrypted by the recipient. As Session notes, “all attachments stored on the server are encrypted, and can only be decrypted by your chat partner(s)”
+getsession.org
+.
+Modern Mobile UI: The front-end is a React single-page app designed to look and feel like a native mobile chat interface. React is a popular, high-performance framework for such UIs
+almabetter.com
+. The layout will be responsive (mobile-first) and could use a framework like React Native Web or a UI kit optimized for mobile.
+Authentication & Identity
+Samad uses a decentralized identity model, similar to Session. On first use, the app generates a public/private key pair and displays the user’s unique Account ID (a random string or address). The user also gets a recovery seed phrase (mnemonic) which can restore their account on any device
+getsession.org
+. The user chooses a display name or alias, but this is not used for login. No email or phone number is ever collected or required
+getsession.org
+. This ensures user anonymity: the server never links an account to personal information. The user’s private key stays only on their device. To add a contact, a user must know that contact’s Account ID (or future username). The backend may store public keys or aliases for lookup, but only account IDs (no sensitive info).
+Encryption & Security
+Every message and file in Samad is end-to-end encrypted (E2EE). Messages are encrypted by the sender’s device using a symmetric key (negotiated via public key cryptography) and sent to the server only as ciphertext. The server cannot decrypt them
+getsession.org
+. Only the intended recipient’s device (with the correct key) can decrypt the message and read it. This matches the security goal: only sender and receiver can read messages
+cometchat.com
+. Figure: End-to-end encryption means data is encrypted on the sender’s side and decrypted only on the recipient’s side (the server only sees the encrypted form). We will use the Libsodium library for all crypto operations
+getsession.org
+. Libsodium is a widely-regarded, open-source crypto toolkit (Session also uses it
+getsession.org
+). In practice, the React frontend includes libsodium-wrappers for JS encryption, and the PHP backend can use the Sodium extension. Typical workflow: sender uses the recipient’s public key (or a shared secret) to encrypt message bytes; after sending, the recipient uses their private key to decrypt. Metadata like message IDs and timestamps can remain unencrypted if needed, but content and attachments stay protected. Photos are encrypted similarly before upload, so the server’s file storage or DB only ever sees ciphertext
+getsession.org
+. By encrypting on the client side, Samad ensures even if the database is compromised, the attacker only gets gibberish. This follows best practices for secure apps: even WhatsApp stores messages only in encrypted form on its servers
+cometchat.com
+. We will also implement local encryption of stored data on the server (e.g. encryption at column level or using encrypted file storage) so that backups and logs are also protected.
+Real-Time Messaging (Pusher)
+Samad uses Pusher Channels (free plan) to implement live messaging. When a user sends a message or photo, the PHP backend will use Pusher’s API (or webhook triggers) to broadcast the encrypted content to the appropriate channel. Pusher maintains a persistent WebSocket connection between server and all connected clients
+pusher.com
+. This allows immediate, low-latency delivery of chat events without constant polling. In practice, each chat room can map to a Pusher channel; when a message is inserted (encrypted) into the database, the backend calls pusher.trigger(...) to push the event to the recipient(s)
+pusher.com
+. Clients subscribe to their channels in the React app and handle incoming events by appending them to the chat UI. Even if a recipient is offline, the message has already been encrypted and stored; when they reconnect, the app loads pending messages from the DB and decrypts them locally. (Optionally, we can use Pusher webhooks to confirm delivery receipts or trigger notifications.) Overall, this design provides a real-time, scalable messaging flow without needing our own WebSocket server (all through Pusher’s hosted service
+pusher.com
+).
+Tech Stack & Architecture
+Front-end: React.js SPA (possibly as a PWA) optimized for mobile screens. We may use React Native Web or a responsive design framework. React is chosen for performance and modularity (it’s used by major messaging apps
+almabetter.com
+). The UI will include components for login (account creation with key generation), contact list, chat view, image picker, and settings.
+Back-end: PHP (compatible with cPanel) running on Apache/nginx. No Node or non-cPanel tech is needed. We will structure it as an API server: endpoints like /api/login, /api/send_message, /api/get_messages, /api/upload_photo, etc. PHP will use the Sodium extension for encryption support and the Pusher PHP library to send real-time events.
+Database: MySQL (part of cPanel) for storing user profiles, contact lists, and messages. Tables might include users (id, public_key, display_name), chats, messages (id, chat_id, sender_id, ciphertext, timestamp), and files (id, owner_id, encrypted_path). (All actual message text and file data are encrypted before insertion.) We may also use a separate table for storing each user’s public key or for friendship/contacts. MySQL is acceptable here (“SQL databases (PostgreSQL, MySQL) for user profiles” are common in chat apps
+rst.software
+).
+Libraries: For encryption, use Libsodium (via JS libsodium-wrappers and PHP’s sodium). For real-time, use the Pusher PHP SDK and Pusher JavaScript client. For AJAX/PHP requests, we can use Fetch API or axios in React and standard PHP scripts on the server.
+Hosting (cPanel): All chosen technologies (PHP 7/8, MySQL, HTML/JS/CSS, Webhooks) are compatible with typical cPanel shared hosting. We avoid disallowed tech (no custom websockets server; using Pusher instead). File uploads (photos) will go to a protected directory (e.g. backend/public/uploads) with proper permissions. Environment config (DB credentials, Pusher keys) reside in a secured config file on the server.
+Backend File Structure
+Below is a suggested project layout for the Samad backend (PHP) and React frontend. This organizes code into clear modules for controllers, models, routes, and utilities.
+SamadMessaging/
+├─ backend/                   # PHP backend (deployed under cPanel, e.g. public_html)
+│  ├─ public/                 # Public web root (API entrypoint)
+│  │  ├─ index.php            # Main API router or front controller
+│  │  └─ uploads/             # Encrypted photo uploads (access controlled)
+│  │  
+│  ├─ config/                
+│  │  └─ database.php         # DB connection (MySQL) and Pusher config
+│  │  
+│  ├─ controllers/            # Request handler logic
+│  │  ├─ AuthController.php   # Signup/login, key generation, recovery
+│  │  ├─ ChatController.php   # Create chats/groups
+│  │  ├─ MessageController.php# Send and fetch messages
+│  │  ├─ PhotoController.php  # Handle image uploads/downloads
+│  │  └─ UserController.php   # Profile, contacts
+│  │  
+│  ├─ models/                 # Database models (optional, e.g. using an ORM or simple classes)
+│  │  ├─ User.php             # Represents a user (Account ID, keys)
+│  │  ├─ Chat.php             # Represents a chat or conversation
+│  │  ├─ Message.php          # Represents a message record (ciphertext, etc)
+│  │  └─ Photo.php            # Represents an uploaded photo/file
+│  │  
+│  ├─ routes/                 # API route definitions (if using a micro-framework)
+│  │  └─ api.php              # Maps URLs to controller methods
+│  │  
+│  ├─ lib/                    # Utility libraries
+│  │  ├─ libsodium.php        # Wrapper functions for encryption using Sodium
+│  │  └─ PusherWrapper.php    # Functions to trigger Pusher events
+│  │  
+│  └─ webhooks/               # Endpoints for incoming webhooks (e.g. Pusher event callbacks)
+│     └─ pusher_callback.php  # (Optional) handle Pusher webhooks (e.g. for client events)
+│  
+└─ frontend/                  # React front-end
+   ├─ public/
+   │  └─ index.html           # HTML template
+   └─ src/
+      ├─ components/         # React components (ChatView, ContactList, etc.)
+      ├─ services/           # JS modules for API calls and Pusher integration
+      │   ├─ apiService.js   # HTTP calls to PHP API
+      │   └─ pusherService.js# Subscribe to Pusher channels/events
+      ├─ utils/              # Helper functions (e.g. libsodium wrappers for encryption)
+      │   └─ crypto.js
+      ├─ App.js
+      └─ index.js
+Development Concept for Design Team
+This report outlines the Samad app’s backend and architecture so a design team (“Lovable”) can build the front-end UI. Key points for the concept:
+The app looks and feels like a modern mobile chat interface (similar to WhatsApp/Telegram), but operates in a browser (or PWA).
+Users see a login screen that generates an anonymous ID (no email). Next screens include a contact list and chat windows.
+Chats should load instantly (via Pusher) and display text or images. Input fields allow sending messages and picking photos.
+Wherever messages appear, indicate they are encrypted (e.g. a lock icon) even though the UI doesn’t show ciphertext.
+Settings screen to manage display name and show the 12-word recovery phrase.
+This design will then be implemented with React; the backend PHP system will handle all crypto, storage, and real-time integration. By following this plan, Samad will be a secure, end-to-end encrypted chat service on cPanel-compatible tech.
