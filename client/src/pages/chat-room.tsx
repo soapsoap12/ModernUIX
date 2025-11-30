@@ -68,30 +68,33 @@ export default function ChatRoom() {
   };
 
   return (
-    <MobileLayout showNav={false} className="flex flex-col h-screen bg-black">
-      {/* Header */}
-      <header className="bg-black/90 backdrop-blur-xl border-b border-white/5 p-3 pt-4 flex items-center gap-3 sticky top-0 z-50">
+    // Removed bg-black to allow aurora to show through
+    <MobileLayout showNav={false} className="flex flex-col h-screen">
+      {/* Header - Made more transparent */}
+      <header className="bg-black/60 backdrop-blur-md border-b border-white/5 p-3 pt-4 flex items-center gap-3 sticky top-0 z-50">
         <Link href="/chats">
-          <Button variant="ghost" size="icon" className="-ml-2 text-gray-400 hover:text-white">
+          <Button variant="ghost" size="icon" className="-ml-2 text-gray-300 hover:text-white hover:bg-white/5 rounded-full">
             <ArrowLeft className="w-6 h-6" />
           </Button>
         </Link>
         
-        <Avatar className="w-10 h-10 border border-white/10">
-          <AvatarImage src={`https://api.dicebear.com/7.x/initials/svg?seed=Alice&backgroundColor=1a1a1a&textColor=10b981`} />
-          <AvatarFallback>AL</AvatarFallback>
-        </Avatar>
+        <div className="relative">
+          <Avatar className="w-10 h-10 border border-white/10">
+            <AvatarImage src={`https://api.dicebear.com/7.x/initials/svg?seed=Alice&backgroundColor=1a1a1a&textColor=10b981`} />
+            <AvatarFallback>AL</AvatarFallback>
+          </Avatar>
+          <span className="absolute bottom-0 right-0 w-3 h-3 bg-primary border-2 border-black rounded-full"></span>
+        </div>
 
         <div className="flex-1 overflow-hidden">
-          <h3 className="font-semibold text-base text-white truncate">Alice (Work)</h3>
-          <p className="text-xs text-primary flex items-center gap-1.5">
-            <span className="w-1.5 h-1.5 bg-primary rounded-full animate-pulse"></span>
+          <h3 className="font-bold text-base text-white truncate tracking-tight">Alice (Work)</h3>
+          <p className="text-xs text-primary/90 font-medium flex items-center gap-1.5">
             Online
           </p>
         </div>
 
         <div className="flex items-center gap-1">
-          <Button variant="ghost" size="icon" className="text-gray-400 hover:text-white">
+          <Button variant="ghost" size="icon" className="text-gray-300 hover:text-white hover:bg-white/5 rounded-full">
             <MoreVertical className="w-6 h-6" />
           </Button>
         </div>
@@ -100,11 +103,11 @@ export default function ChatRoom() {
       {/* Messages Area */}
       <div 
         ref={scrollRef}
-        className="flex-1 overflow-y-auto p-4 space-y-4 pb-24"
+        className="flex-1 overflow-y-auto p-4 space-y-4 pb-32" // Increased bottom padding
         style={{ backgroundImage: 'radial-gradient(circle at center, rgba(255,255,255,0.03) 1px, transparent 1px)', backgroundSize: '24px 24px' }}
       >
         <div className="flex justify-center my-6">
-          <div className="bg-zinc-900/80 border border-white/5 px-4 py-1.5 rounded-full flex items-center gap-2 text-[10px] text-gray-400 shadow-sm backdrop-blur-md">
+          <div className="bg-black/40 border border-white/5 px-4 py-1.5 rounded-full flex items-center gap-2 text-[10px] text-gray-400 shadow-sm backdrop-blur-md">
             <Lock className="w-3 h-3" />
             Messages are end-to-end encrypted
           </div>
@@ -122,16 +125,22 @@ export default function ChatRoom() {
           >
             <div
               className={cn(
-                "max-w-[80%] p-3.5 rounded-2xl text-sm relative shadow-sm transition-all",
+                "max-w-[85%] p-3.5 rounded-2xl text-sm relative shadow-md transition-all",
                 msg.sender === "me" 
-                  ? "bg-primary text-black font-medium rounded-tr-sm" 
-                  : "bg-zinc-900 border border-white/5 text-gray-200 rounded-tl-sm hover:bg-zinc-800"
+                  ? "bg-gradient-to-br from-primary to-emerald-500 text-black font-semibold rounded-tr-sm" 
+                  : "bg-zinc-800/90 backdrop-blur-sm border border-white/5 text-gray-100 rounded-tl-sm"
               )}
             >
               {msg.type === 'file' && (
-                <div className="flex items-center gap-3 mb-1 bg-black/10 p-2 rounded-lg">
-                  <div className="w-10 h-10 bg-black/20 rounded flex items-center justify-center">
-                    <FileText className="w-5 h-5 opacity-70" />
+                <div className={cn(
+                  "flex items-center gap-3 mb-1 p-2.5 rounded-xl",
+                  msg.sender === "me" ? "bg-black/10" : "bg-black/20"
+                )}>
+                  <div className={cn(
+                    "w-10 h-10 rounded-lg flex items-center justify-center",
+                    msg.sender === "me" ? "bg-black/10" : "bg-white/5"
+                  )}>
+                    <FileText className="w-5 h-5 opacity-80" />
                   </div>
                   <div className="flex-1 min-w-0">
                     <p className="font-bold text-xs truncate">{msg.text}</p>
@@ -141,7 +150,7 @@ export default function ChatRoom() {
               )}
 
               {msg.type === 'image' && (
-                 <div className="mb-1 rounded-lg overflow-hidden bg-black/20 relative">
+                 <div className="mb-1 rounded-xl overflow-hidden bg-black/20 relative border border-white/5">
                    <div className="aspect-video bg-black/20 animate-pulse flex items-center justify-center">
                       <ImageIcon className="w-8 h-8 opacity-20" />
                    </div>
@@ -151,16 +160,16 @@ export default function ChatRoom() {
                  </div>
               )}
 
-              {msg.type === 'text' && <p className="leading-relaxed tracking-wide">{msg.text}</p>}
+              {msg.type === 'text' && <p className="leading-relaxed tracking-wide text-[15px]">{msg.text}</p>}
               
               <div className={cn(
                 "flex items-center justify-end gap-1 mt-1.5 text-[10px]",
-                msg.sender === "me" ? "text-black/60 font-semibold" : "text-gray-500"
+                msg.sender === "me" ? "text-black/70" : "text-gray-400"
               )}>
                 <span>{msg.time}</span>
                 {msg.sender === "me" && (
                   <span>
-                    {msg.status === "read" ? <CheckCheck className="w-3 h-3" /> : <Check className="w-3 h-3" />}
+                    {msg.status === "read" ? <CheckCheck className="w-3.5 h-3.5" /> : <Check className="w-3.5 h-3.5" />}
                   </span>
                 )}
               </div>
@@ -177,19 +186,19 @@ export default function ChatRoom() {
               exit={{ opacity: 0, scale: 0.9 }}
               className="flex justify-start"
             >
-              <div className="bg-zinc-900 border border-white/5 p-4 rounded-2xl rounded-tl-sm flex gap-1.5 items-center shadow-sm">
+              <div className="bg-zinc-800/80 backdrop-blur-sm border border-white/5 p-4 rounded-2xl rounded-tl-sm flex gap-1.5 items-center shadow-md">
                 <motion.div 
-                  className="w-1.5 h-1.5 bg-primary rounded-full"
+                  className="w-1.5 h-1.5 bg-gray-400 rounded-full"
                   animate={{ y: [0, -4, 0] }}
                   transition={{ duration: 0.6, repeat: Infinity, delay: 0 }}
                 />
                 <motion.div 
-                  className="w-1.5 h-1.5 bg-primary rounded-full"
+                  className="w-1.5 h-1.5 bg-gray-400 rounded-full"
                   animate={{ y: [0, -4, 0] }}
                   transition={{ duration: 0.6, repeat: Infinity, delay: 0.1 }}
                 />
                 <motion.div 
-                  className="w-1.5 h-1.5 bg-primary rounded-full"
+                  className="w-1.5 h-1.5 bg-gray-400 rounded-full"
                   animate={{ y: [0, -4, 0] }}
                   transition={{ duration: 0.6, repeat: Infinity, delay: 0.2 }}
                 />
@@ -199,13 +208,13 @@ export default function ChatRoom() {
         </AnimatePresence>
       </div>
 
-      {/* Input Area - Fixed Position */}
-      <div className="bg-black/95 border-t border-white/10 p-4 pb-8 safe-area-bottom absolute bottom-0 w-full z-50 backdrop-blur-xl">
-        <div className="flex items-end gap-3">
+      {/* Input Area - Floating Island Design */}
+      <div className="fixed bottom-0 w-full p-4 safe-area-bottom z-50 pointer-events-none max-w-md mx-auto">
+        <div className="pointer-events-auto flex items-end gap-2 bg-black/60 backdrop-blur-2xl border border-white/10 p-2 rounded-[2rem] shadow-2xl mb-2">
           <Drawer open={isAttachmentOpen} onOpenChange={setIsAttachmentOpen}>
             <DrawerTrigger asChild>
-              <Button variant="ghost" size="icon" className="text-gray-400 hover:text-primary h-12 w-12 shrink-0 rounded-full hover:bg-white/5">
-                <Paperclip className="w-6 h-6" />
+              <Button variant="ghost" size="icon" className="text-gray-400 hover:text-white h-10 w-10 shrink-0 rounded-full hover:bg-white/10 transition-colors">
+                <Paperclip className="w-5 h-5" />
               </Button>
             </DrawerTrigger>
             <DrawerContent className="bg-zinc-900/90 backdrop-blur-2xl border-t border-white/10">
@@ -242,12 +251,12 @@ export default function ChatRoom() {
             </DrawerContent>
           </Drawer>
           
-          <div className="flex-1 bg-zinc-900 border border-white/10 rounded-2xl flex items-center min-h-[3rem] px-4 py-1 focus-within:border-primary/50 transition-colors">
+          <div className="flex-1 flex items-center min-h-[2.5rem] py-1">
             <textarea
               value={newMessage}
               onChange={(e) => setNewMessage(e.target.value)}
               placeholder="Message..."
-              className="w-full bg-transparent border-none focus:ring-0 p-1 text-base resize-none max-h-24 min-h-[24px] outline-none placeholder:text-gray-500 text-white"
+              className="w-full bg-transparent border-none focus:ring-0 p-1 text-[15px] resize-none max-h-24 min-h-[24px] outline-none placeholder:text-gray-500 text-white leading-relaxed"
               rows={1}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' && !e.shiftKey) {
@@ -263,11 +272,11 @@ export default function ChatRoom() {
             disabled={!newMessage.trim()}
             size="icon" 
             className={cn(
-              "h-12 w-12 shrink-0 rounded-full transition-all shadow-lg",
+              "h-10 w-10 shrink-0 rounded-full transition-all shadow-lg mb-0.5 mr-0.5",
               newMessage.trim() ? "bg-primary text-black hover:bg-primary/90" : "bg-zinc-800 text-gray-500"
             )}
           >
-            <Send className="w-5 h-5 ml-0.5" />
+            <Send className="w-4 h-4 ml-0.5" />
           </Button>
         </div>
       </div>
