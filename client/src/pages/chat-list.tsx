@@ -87,7 +87,7 @@ export default function ChatList() {
 
   return (
     <MobileLayout>
-      <div className="p-4 pt-6 sticky top-0 bg-black/80 backdrop-blur-xl z-20 space-y-4 border-b border-white/5">
+      <div className="p-4 pt-6 sticky top-0 bg-black z-20 space-y-4 border-b border-white/5">
         <div className="flex items-center justify-between mb-2">
           <h1 className="text-3xl font-heading font-bold text-white tracking-tight">Chats</h1>
           
@@ -97,7 +97,7 @@ export default function ChatList() {
                 <Plus className="w-6 h-6" />
               </button>
             </DialogTrigger>
-            <DialogContent className="bg-zinc-900/95 backdrop-blur-2xl border-white/10 text-foreground w-[90%] rounded-3xl max-w-md p-0 overflow-hidden gap-0 max-h-[80vh] flex flex-col shadow-2xl">
+            <DialogContent className="bg-black border-white/10 text-foreground w-[90%] rounded-3xl max-w-md p-0 overflow-hidden gap-0 max-h-[80vh] flex flex-col shadow-2xl">
               <div className="p-6 pb-4 border-b border-white/5 flex justify-between items-center bg-white/5 shrink-0">
                 <DialogTitle className="font-heading text-xl text-white">New Chat</DialogTitle>
                 <DialogDescription className="sr-only">Start a new encrypted conversation</DialogDescription>

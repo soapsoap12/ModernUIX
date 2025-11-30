@@ -46,12 +46,12 @@ export function MobileLayout({ children, showNav = true, className }: MobileLayo
 
         {/* Bottom Navigation */}
         {showNav && (
-          <nav className="bg-black/80 backdrop-blur-xl border-t border-white/10 px-6 pt-3 pb-6 safe-area-bottom z-50">
+          <nav className="bg-black border-t border-white/10 px-6 pt-3 pb-6 safe-area-bottom z-50">
             <ul className="flex justify-between items-center">
               <li>
                 <Link href="/chats">
                   <a className={cn("flex flex-col items-center gap-1.5 transition-colors relative", location === "/chats" ? "text-primary" : "text-muted-foreground hover:text-foreground")}>
-                    <div className={cn("absolute -top-12 w-16 h-16 bg-primary/20 blur-2xl rounded-full transition-opacity duration-500", location === "/chats" ? "opacity-100" : "opacity-0")} />
+                    <div className={cn("absolute -top-12 w-16 h-16 bg-primary/10 rounded-full transition-opacity duration-500", location === "/chats" ? "opacity-100" : "opacity-0")} />
                     <MessageSquare className="w-6 h-6 relative z-10" strokeWidth={location === "/chats" ? 2.5 : 2} />
                     <span className="text-[10px] font-medium tracking-wide relative z-10">Chats</span>
                   </a>
@@ -60,7 +60,7 @@ export function MobileLayout({ children, showNav = true, className }: MobileLayo
               <li>
                 <Link href="/contacts">
                   <a className={cn("flex flex-col items-center gap-1.5 transition-colors relative", location === "/contacts" ? "text-primary" : "text-muted-foreground hover:text-foreground")}>
-                    <div className={cn("absolute -top-12 w-16 h-16 bg-primary/20 blur-2xl rounded-full transition-opacity duration-500", location === "/contacts" ? "opacity-100" : "opacity-0")} />
+                    <div className={cn("absolute -top-12 w-16 h-16 bg-primary/10 rounded-full transition-opacity duration-500", location === "/contacts" ? "opacity-100" : "opacity-0")} />
                     <Users className="w-6 h-6 relative z-10" strokeWidth={location === "/contacts" ? 2.5 : 2} />
                     <span className="text-[10px] font-medium tracking-wide relative z-10">Contacts</span>
                   </a>
@@ -69,7 +69,7 @@ export function MobileLayout({ children, showNav = true, className }: MobileLayo
               <li>
                 <Link href="/settings">
                   <a className={cn("flex flex-col items-center gap-1.5 transition-colors relative", location === "/settings" ? "text-primary" : "text-muted-foreground hover:text-foreground")}>
-                    <div className={cn("absolute -top-12 w-16 h-16 bg-primary/20 blur-2xl rounded-full transition-opacity duration-500", location === "/settings" ? "opacity-100" : "opacity-0")} />
+                    <div className={cn("absolute -top-12 w-16 h-16 bg-primary/10 rounded-full transition-opacity duration-500", location === "/settings" ? "opacity-100" : "opacity-0")} />
                     <Settings className="w-6 h-6 relative z-10" strokeWidth={location === "/settings" ? 2.5 : 2} />
                     <span className="text-[10px] font-medium tracking-wide relative z-10">Settings</span>
                   </a>
