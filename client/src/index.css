@@ -53,7 +53,7 @@
   --popover-foreground: 0 0% 98%;
 
   /* Neon Green / Cyber Mint */
-  --primary: 150 100% 35%;
+  --primary: 150 100% 45%; /* Increased brightness */
   --primary-foreground: 240 10% 3.9%;
 
   --secondary: 240 10% 12%;
@@ -75,10 +75,12 @@
   --radius: 0.75rem;
 }
 
-/* Force dark mode aesthetics */
+/* Force dark mode aesthetics & Anti-aliasing */
 body {
-  @apply bg-background text-foreground font-sans selection:bg-primary/30 selection:text-primary-foreground;
+  @apply bg-black text-foreground font-sans selection:bg-primary/30 selection:text-primary-foreground;
   font-feature-settings: "rlig" 1, "calt" 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -124,4 +126,13 @@ h1, h2, h3, h4, h5, h6 {
 
 .safe-area-bottom {
   padding-bottom: env(safe-area-inset-bottom);
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+    display: none;
+}
+
+.scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
 }
