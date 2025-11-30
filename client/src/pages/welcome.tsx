@@ -6,7 +6,7 @@ import logo from "@assets/generated_images/minimalist_neon_green_shield_lock_log
 
 export default function Welcome() {
   return (
-    <div className="h-screen w-full flex flex-col items-center justify-between p-6 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-primary/10 via-background to-background">
+    <div className="h-screen w-full flex flex-col items-center justify-between p-6 bg-black">
       
       <div className="flex-1 flex flex-col items-center justify-center gap-8">
         <motion.div 
@@ -15,7 +15,7 @@ export default function Welcome() {
           transition={{ duration: 0.8, ease: "easeOut" }}
           className="relative"
         >
-          <div className="absolute inset-0 bg-primary/20 blur-3xl rounded-full animate-pulse" />
+          <div className="absolute inset-0 bg-primary/30 rounded-full" />
           <img src={logo} alt="Silent Logo" className="w-32 h-32 relative z-10 drop-shadow-[0_0_15px_rgba(var(--primary),0.5)]" />
         </motion.div>
 
@@ -25,7 +25,7 @@ export default function Welcome() {
           transition={{ delay: 0.3, duration: 0.6 }}
           className="text-center space-y-2"
         >
-          <h1 className="text-4xl font-heading font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white to-white/60">
+          <h1 className="text-4xl font-heading font-bold tracking-tight text-white">
             SILENT
           </h1>
           <p className="text-muted-foreground text-sm tracking-widest uppercase font-medium">

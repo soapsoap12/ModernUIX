@@ -43,33 +43,33 @@
 
 :root {
   /* Dark Stealth Theme by Default */
-  --background: 240 10% 3.9%;
+  --background: 240 10% 8%;
   --foreground: 0 0% 98%;
 
-  --card: 240 10% 6%;
+  --card: 240 10% 12%;
   --card-foreground: 0 0% 98%;
 
-  --popover: 240 10% 3.9%;
+  --popover: 240 10% 8%;
   --popover-foreground: 0 0% 98%;
 
   /* Neon Green / Cyber Mint */
-  --primary: 150 100% 45%; /* Increased brightness */
+  --primary: 150 100% 45%;
   --primary-foreground: 240 10% 3.9%;
 
-  --secondary: 240 10% 12%;
+  --secondary: 240 10% 18%;
   --secondary-foreground: 0 0% 98%;
 
-  --muted: 240 10% 12%;
-  --muted-foreground: 240 5% 64.9%;
+  --muted: 240 10% 18%;
+  --muted-foreground: 240 5% 72%;
 
-  --accent: 240 10% 15%;
+  --accent: 240 10% 25%;
   --accent-foreground: 0 0% 98%;
 
   --destructive: 0 62.8% 30.6%;
   --destructive-foreground: 0 0% 98%;
 
-  --border: 240 10% 15%;
-  --input: 240 10% 15%;
+  --border: 240 10% 22%;
+  --input: 240 10% 22%;
   --ring: 150 100% 35%;
 
   --radius: 0.75rem;

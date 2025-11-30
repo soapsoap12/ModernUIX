@@ -71,7 +71,7 @@ export default function ChatRoom() {
     // Removed bg-black to allow aurora to show through
     <MobileLayout showNav={false} className="flex flex-col h-screen">
       {/* Header - Made more transparent */}
-      <header className="bg-black/60 backdrop-blur-md border-b border-white/5 p-3 pt-4 flex items-center gap-3 sticky top-0 z-50">
+      <header className="bg-black border-b border-white/5 p-3 pt-4 flex items-center gap-3 sticky top-0 z-50">
         <Link href="/chats">
           <Button variant="ghost" size="icon" className="-ml-2 text-gray-300 hover:text-white hover:bg-white/5 rounded-full">
             <ArrowLeft className="w-6 h-6" />
@@ -107,7 +107,7 @@ export default function ChatRoom() {
         style={{ backgroundImage: 'radial-gradient(circle at center, rgba(255,255,255,0.03) 1px, transparent 1px)', backgroundSize: '24px 24px' }}
       >
         <div className="flex justify-center my-6">
-          <div className="bg-black/40 border border-white/5 px-4 py-1.5 rounded-full flex items-center gap-2 text-[10px] text-gray-400 shadow-sm backdrop-blur-md">
+          <div className="bg-zinc-900 border border-white/5 px-4 py-1.5 rounded-full flex items-center gap-2 text-[10px] text-gray-300 shadow-sm">
             <Lock className="w-3 h-3" />
             Messages are end-to-end encrypted
           </div>
@@ -128,7 +128,7 @@ export default function ChatRoom() {
                 "max-w-[85%] p-3.5 rounded-2xl text-sm relative shadow-md transition-all",
                 msg.sender === "me" 
                   ? "bg-gradient-to-br from-primary to-emerald-500 text-black font-semibold rounded-tr-sm" 
-                  : "bg-zinc-800/90 backdrop-blur-sm border border-white/5 text-gray-100 rounded-tl-sm"
+                  : "bg-zinc-800 border border-white/10 text-gray-100 rounded-tl-sm"
               )}
             >
               {msg.type === 'file' && (
@@ -154,7 +154,7 @@ export default function ChatRoom() {
                    <div className="aspect-video bg-black/20 animate-pulse flex items-center justify-center">
                       <ImageIcon className="w-8 h-8 opacity-20" />
                    </div>
-                   <div className="absolute inset-0 flex items-center justify-center bg-black/30 backdrop-blur-[2px]">
+                   <div className="absolute inset-0 flex items-center justify-center bg-black/50">
                       <Lock className="w-4 h-4 opacity-80" />
                    </div>
                  </div>
@@ -186,7 +186,7 @@ export default function ChatRoom() {
               exit={{ opacity: 0, scale: 0.9 }}
               className="flex justify-start"
             >
-              <div className="bg-zinc-800/80 backdrop-blur-sm border border-white/5 p-4 rounded-2xl rounded-tl-sm flex gap-1.5 items-center shadow-md">
+              <div className="bg-zinc-800 border border-white/10 p-4 rounded-2xl rounded-tl-sm flex gap-1.5 items-center shadow-md">
                 <motion.div 
                   className="w-1.5 h-1.5 bg-gray-400 rounded-full"
                   animate={{ y: [0, -4, 0] }}
@@ -210,14 +210,14 @@ export default function ChatRoom() {
 
       {/* Input Area - Floating Island Design */}
       <div className="fixed bottom-0 w-full p-4 safe-area-bottom z-50 pointer-events-none max-w-md mx-auto">
-        <div className="pointer-events-auto flex items-end gap-2 bg-black/60 backdrop-blur-2xl border border-white/10 p-2 rounded-[2rem] shadow-2xl mb-2">
+        <div className="pointer-events-auto flex items-end gap-2 bg-zinc-900 border border-white/10 p-2 rounded-[2rem] shadow-2xl mb-2">
           <Drawer open={isAttachmentOpen} onOpenChange={setIsAttachmentOpen}>
             <DrawerTrigger asChild>
               <Button variant="ghost" size="icon" className="text-gray-400 hover:text-white h-10 w-10 shrink-0 rounded-full hover:bg-white/10 transition-colors">
                 <Paperclip className="w-5 h-5" />
               </Button>
             </DrawerTrigger>
-            <DrawerContent className="bg-zinc-900/90 backdrop-blur-2xl border-t border-white/10">
+            <DrawerContent className="bg-zinc-900 border-t border-white/10">
               <div className="mx-auto w-full max-w-sm">
                 <DrawerHeader className="border-b border-white/5 pb-4">
                   <DrawerTitle className="font-heading text-center text-white">Share Content</DrawerTitle>
